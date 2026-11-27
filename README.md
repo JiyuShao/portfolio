@@ -54,6 +54,7 @@ Support List
 
 - Deploy on Vercel in minutes
 - Static pages generated from the published content Manifest (Notebook publish pipeline)
+- Published Notes can reference self-contained HTML learning demos from their local `_attachments/`; the site publishes them under `/attachments/` and renders Markdown links as sandboxed previews.
 - No content API at runtime: builds fetch a checksum-verified artifact
 
 **🚙 &nbsp;Fully functional**
@@ -67,6 +68,27 @@ Support List
 - Built with Tailwind CSS, easy for customization
 
 **🕸 &nbsp;Pretty URLs and SEO friendly**
+
+## Static HTML demos
+
+Keep a self-contained learning demo beside the published Note that explains it.
+
+```text
+notes/03-学习/2026-11-27 浏览器渲染实验/
+├── README.md
+└── _attachments/
+    └── render-loop.html
+```
+
+Reference it from `README.md` with a normal Markdown link.
+
+```md
+## 交互演示
+
+[打开渲染循环演示](_attachments/render-loop.html)
+```
+
+The Notebook Manifest copies the referenced file to the Portfolio artifact. Portfolio turns the local `.html` attachment link into a sandboxed iframe and keeps a link for opening the demo on its own page. Inline the demo's CSS, JavaScript and images, or use stable external URLs when generating the file. Relative references to sibling files are not relocated by the current content-addressed artifact format.
 
 ## Quick Start
 

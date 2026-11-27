@@ -1494,6 +1494,73 @@ html .markdown-body li li::marker {
   color: rgb(161 161 170);
 }
 
+.markdown-body .article-html-embed {
+  margin: 2rem 0;
+  overflow: hidden;
+  border: 1px solid rgb(228 228 231);
+  border-radius: 0.75rem;
+  background: rgb(250 250 250);
+}
+
+.markdown-body .article-html-embed-frame {
+  min-height: 24rem;
+  background: white;
+}
+
+.markdown-body .article-html-embed iframe {
+  display: block;
+  width: 100%;
+  min-height: 24rem;
+  border: 0;
+  background: white;
+}
+
+.markdown-body .article-html-embed-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0.9rem;
+  color: rgb(82 82 91);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.markdown-body .article-html-embed-caption a {
+  flex: 0 0 auto;
+  color: rgb(63 63 70);
+  text-decoration: none;
+}
+
+.markdown-body .article-html-embed-caption a:hover {
+  color: rgb(220 38 38);
+}
+
+html.dark .markdown-body .article-html-embed {
+  border-color: rgb(63 63 70);
+  background: rgb(24 24 27);
+}
+
+html.dark .markdown-body .article-html-embed-frame,
+html.dark .markdown-body .article-html-embed iframe {
+  background: rgb(250 250 250);
+}
+
+html.dark .markdown-body .article-html-embed-caption {
+  color: rgb(161 161 170);
+}
+
+html.dark .markdown-body .article-html-embed-caption a {
+  color: rgb(228 228 231);
+}
+
+@media (max-width: 640px) {
+  .markdown-body .article-html-embed-caption {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
 /* Reference sections remain ordinary Markdown in Notes, then become a compact
    directory of external reading during site rendering. */
 html .markdown-body .resource-list {
