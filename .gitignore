@@ -43,3 +43,4 @@ public/sitemap.xml
 /data
 /public/attachments
 /public/og
+.env*
