@@ -1,11 +1,9 @@
 import PropTypes from 'prop-types'
-import FormattedDate from '@/components/FormattedDate'
-import ArticleBackLink from '@/components/ArticleBackLink'
-import TagItem from '@/components/TagItem'
+import ArticleHeader from '@/components/ArticleHeader'
 import Toc from '@/components/Toc'
 import Reveal from '@/components/Reveal'
 import { renderMarkdown } from '@/lib/markdown.mjs'
-import { getContentCategory, getContentCategoryHref } from '@/lib/content-categories'
+import { getContentCategoryHref } from '@/lib/content-categories'
 
 /** Human-readable section name for the hero eyebrow, from the canonical slug. */
 function sectionLabel(slug) {
@@ -36,13 +34,6 @@ function readingMinutes(markdown) {
 export default function Post({ post, markdown, attachments, toc = [] }) {
   const showToc = toc.length >= 2
   const minutes = readingMinutes(markdown)
-  const category = getContentCategory(post.category)
-  const titleLength = Array.from(post.title).length
-  const titleClassName = titleLength > 38
-    ? 'article-title article-title-extra-long'
-    : titleLength > 24
-      ? 'article-title article-title-long'
-      : 'article-title'
   const body = (
     <Reveal className="article-body-wrap">
       <div className="article-body-inner">
@@ -55,43 +46,15 @@ export default function Post({ post, markdown, attachments, toc = [] }) {
       </div>
     </Reveal>
   )
-  const header = (
-    <header className="article-hero">
-      <div className="article-hero-inner">
-        <ArticleBackLink
-          fallbackHref={getContentCategoryHref('all')}
-          fallbackLabel="返回所有文章"
-          className="article-back-link"
-        />
-        <p className="article-kicker">
-          {sectionLabel(post.slug)} <span aria-hidden="true">·</span> {new Date(post.date).getFullYear()}
-        </p>
-        <h1 className={titleClassName}>{post.title}</h1>
-        {post.summary && (
-          <p className="article-summary">{post.summary}</p>
-        )}
-        <div className="article-meta" aria-label="文章信息">
-          <span className="article-meta-item">
-            <span className="article-meta-label">发布于</span>
-            <FormattedDate date={post.date} />
-          </span>
-          <span className="article-meta-dot" aria-hidden="true" />
-          <span className="article-meta-item">约 {minutes} 分钟阅读</span>
-        </div>
-        {post.tags?.length > 0 && (
-          <div className="article-hero-tags">
-            {post.tags.map(tag => (
-              <TagItem key={tag} tag={tag} category={post.category} />
-            ))}
-          </div>
-        )}
-      </div>
-    </header>
-  )
-
   return (
     <article className="article-page">
-      {header}
+      <ArticleHeader
+        item={post}
+        section={sectionLabel(post.slug)}
+        backHref={getContentCategoryHref('all')}
+        backLabel="返回所有文章"
+        minutes={minutes}
+      />
       {showToc && (
         <div className="article-mobile-toc">
           <Toc toc={toc} variant="mobile" />

@@ -6,20 +6,20 @@ import PropTypes from 'prop-types'
  * `variant="mobile"` a collapsible box shown above the article.
  * The Post page renders the wrapper visibility classes, this stays layout-free.
  */
-export default function Toc({ toc, variant = 'desktop' }) {
-  const [activeId, setActiveId] = useState(null)
+export default function Toc({ toc, variant = 'desktop', activeId, onNavigate }) {
+  const [observedId, setObservedId] = useState(null)
   const listRef = useRef(null)
 
   // Highlight the heading currently near the top of the viewport.
   useEffect(() => {
-    if (variant !== 'desktop') return undefined
+    if (onNavigate || variant !== 'desktop') return undefined
     const headings = toc.map(t => document.getElementById(t.id)).filter(Boolean)
     if (!headings.length) return undefined
     const observer = new IntersectionObserver(
       entries => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            setActiveId(entry.target.id)
+            setObservedId(entry.target.id)
             return
           }
         }
@@ -28,7 +28,7 @@ export default function Toc({ toc, variant = 'desktop' }) {
     )
     headings.forEach(h => observer.observe(h))
     return () => observer.disconnect()
-  }, [toc, variant])
+  }, [toc, variant, onNavigate])
 
   const items = (
     <ol className="toc-list">
@@ -39,10 +39,16 @@ export default function Toc({ toc, variant = 'desktop' }) {
           style={{ paddingLeft: `${(t.depth - 1) * 0.75}rem` }}
         >
           <a
-            href={`#${t.id}`}
+            href={`#${encodeURIComponent(t.id)}`}
+            onClick={onNavigate && (event => {
+              if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+              event.preventDefault()
+              if (variant === 'mobile') event.currentTarget.closest('details')?.removeAttribute('open')
+              onNavigate(t.id)
+            })}
             className={
               'toc-link ' +
-              (activeId === t.id
+              ((activeId ?? observedId) === t.id
                 ? 'toc-link-active'
                 : '')
             }
@@ -87,5 +93,7 @@ Toc.propTypes = {
   toc: PropTypes.arrayOf(
     PropTypes.shape({ id: PropTypes.string, text: PropTypes.string, depth: PropTypes.number })
   ).isRequired,
-  variant: PropTypes.oneOf(['desktop', 'mobile'])
+  variant: PropTypes.oneOf(['desktop', 'mobile']),
+  activeId: PropTypes.string,
+  onNavigate: PropTypes.func
 }

@@ -1,14 +1,18 @@
 import Link from 'next/link'
 import Container from '@/components/Container'
 import Post from '@/components/Post'
+import HtmlArticle from '@/components/HtmlArticle'
 import Comments from '@/components/Comments'
+import ArticleTools from '@/components/ArticleTools'
 import ReadingProgress from '@/components/ReadingProgress'
 import Reveal from '@/components/Reveal'
 import { getAllPosts, getPostBySlug } from '@/lib/manifest.mjs'
 import { getToc } from '@/lib/toc.mjs'
 import { getOgImagePath, OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from '@/lib/og-card.mjs'
 
-export default function BlogPost({ post, markdown, attachments, toc, prev, next }) {
+export default function BlogPost({ post, markdown, attachments, toc, prev, next, htmlArticle }) {
+  if (htmlArticle) return <HtmlArticle post={htmlArticle} />
+
   return (
     <Container
       layout="blog"
@@ -28,20 +32,7 @@ export default function BlogPost({ post, markdown, attachments, toc, prev, next 
 
       <Post post={post} markdown={markdown} attachments={attachments} toc={toc} />
 
-      <div className="article-after">
-        <div className="article-tools">
-          <Link href="/" className="site-button site-button-ghost site-button-compact">
-            <span aria-hidden="true">←</span> 返回首页
-          </Link>
-          <button
-            type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="site-button site-button-ghost site-button-compact"
-          >
-            回到顶部 <span aria-hidden="true">↑</span>
-          </button>
-        </div>
-      </div>
+      <ArticleTools backHref="/" backLabel="返回首页" />
 
       <Reveal className="article-pagination">
         {prev ? (
@@ -80,6 +71,7 @@ export async function getStaticPaths() {
 export async function getStaticProps({ params: { slug } }) {
   const { post, item } = await getPostBySlug('/' + slug.join('/'))
   if (!post) return { notFound: true }
+  if (post.format === 'html') return { props: { htmlArticle: post } }
   const markdown = item.body ?? ''
   const posts = await getAllPosts({ includePages: true })
   const index = posts.findIndex(p => p.slug === post.slug)

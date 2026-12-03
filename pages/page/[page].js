@@ -9,12 +9,13 @@ const Page = ({ postsToShow, page, showNext }) => {
   return (
     <Container
       title={`文章列表 · 第 ${page} 页`}
-      description="历史分页入口，请使用内容索引继续浏览。"
-      canonicalPath="/search?category=articles"
+      description="历史分页入口，请前往博客继续浏览。"
+      canonicalPath="/blog?category=articles"
       noindex
     >
-      {postsToShow &&
-        postsToShow.map(post => <BlogPost key={post.id} post={post} />)}
+      <div className="content-list">
+        {postsToShow?.map(post => <BlogPost key={post.id} post={post} />)}
+      </div>
       <Pagination page={page} showNext={showNext} />
     </Container>
   )

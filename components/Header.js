@@ -9,27 +9,26 @@ const NavBar = () => {
   const BLOG = useConfig()
   const locale = useLocale()
   const links = [
-    { id: 0, name: locale.NAV.INDEX, to: `${BLOG.path}/search`, show: true },
-    { id: 1, name: locale.NAV.READING, to: BLOG.readingLink, show: true, external: true }
+    { name: '博客', to: `${BLOG.path}/blog` },
+    { name: locale.NAV.READING, to: BLOG.readingLink, external: true },
+    { name: '开源项目', to: BLOG.githubLink, external: true }
   ]
   return (
     <nav className="flex-shrink-0" aria-label="主导航">
-      <ul className="flex flex-row items-center gap-1">
-        {links.map(
-          link =>
-            link.show && (
-              <li key={link.id} className="nav">
-                <Link
-                  href={link.to}
-                  target={link.external ? '_blank' : undefined}
-                  rel={link.external ? 'noreferrer' : undefined}
-                  className="inline-flex rounded-full px-3 py-2 text-sm font-medium text-gray-600 transition hover:bg-gray-100 hover:text-gray-950 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-50"
-                >
-                  {link.name}
-                </Link>
-              </li>
-            )
-        )}
+      <ul className="flex flex-row items-center sm:gap-1">
+        {links.map(({ name, to, external }) => (
+          <li key={to} className="nav">
+            <Link
+              href={to}
+              target={external ? '_blank' : undefined}
+              rel={external ? 'noreferrer' : undefined}
+              className="inline-flex whitespace-nowrap rounded-full px-1.5 py-2 text-[0.8125rem] font-medium text-gray-600 transition hover:bg-gray-100 hover:text-gray-950 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-50 sm:px-3 sm:text-sm"
+            >
+              {name}
+              {external && <span className="sr-only">（在新窗口打开）</span>}
+            </Link>
+          </li>
+        ))}
         <ThemeToggle />
       </ul>
     </nav>
@@ -87,14 +86,14 @@ export default function Header({ navBarTitle }) {
     <>
       <div className="observer-element h-3 md:h-5" ref={sentinelRef}></div>
       <div
-        className="sticky-nav group m-auto mb-2 flex h-[4.5rem] w-full max-w-5xl flex-row items-center justify-between px-5 sm:px-6 md:mb-8"
+        className="sticky-nav group m-auto mb-2 flex h-[4.5rem] w-full max-w-5xl flex-row items-center justify-between px-3 sm:px-6 md:mb-8"
         id="sticky-nav"
         ref={navRef}
         onClick={handleClickHeader}
       >
-        <Link href="/" className="flex items-center" aria-label={BLOG.title}>
+        <Link href="/" className="flex min-w-0 items-center" aria-label={BLOG.title}>
           <Image
-            className="rounded-full ring-1 ring-black/10 dark:ring-white/15"
+            className="shrink-0 rounded-full ring-1 ring-black/10 dark:ring-white/15"
             src={favicon}
             width={30}
             height={30}

@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { clientConfig } from '@/lib/server/config'
 
 import Container from '@/components/Container'
-import BlogPost from '@/components/BlogPost'
+import PostList from '@/components/PostList'
 import Hero from '@/components/Hero'
 import { getAllPosts } from '@/lib/manifest.mjs'
 import { useConfig } from '@/lib/config'
@@ -27,7 +27,7 @@ export default function Blog({ postsToShow, showNext }) {
     <Container title={title} description={description} layout="home">
       <Hero />
       <section className="home-posts" aria-labelledby="latest-posts">
-        <div className="mb-4 flex items-end justify-between border-b border-gray-200 pb-4 dark:border-zinc-800 md:mb-6">
+        <div className="mb-4 flex items-end justify-between pb-1 md:mb-6">
           <div>
             <p className="mb-2 text-xs font-medium uppercase tracking-[0.16em] text-primary-500 dark:text-primary-400">
               Latest notes
@@ -40,23 +40,13 @@ export default function Blog({ postsToShow, showNext }) {
             技术、硬件与知识系统
           </span>
         </div>
-        <div className="home-post-list">
-          {postsToShow.map((post, index) => (
-            <BlogPost key={post.id} post={post} index={index + 1} />
-          ))}
-        </div>
+        <PostList posts={postsToShow} heading="h3" />
+        {showNext && (
+          <div className="mt-5 flex justify-end">
+            <Link href="/blog" className="site-button site-button-secondary">查看全部文章</Link>
+          </div>
+        )}
       </section>
-      {showNext && (
-        <div className="mt-8 flex justify-end md:mt-10">
-          <Link
-            href="/search"
-            className="site-button site-button-secondary group"
-          >
-            查看全部文章
-            <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
-          </Link>
-        </div>
-      )}
     </Container>
   )
 }

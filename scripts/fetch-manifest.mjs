@@ -125,6 +125,7 @@ function validateManifest(manifest) {
   }
 
   const categories = new Set(['articles', 'topics', 'learning', 'archive']);
+  const formats = new Set(['markdown', 'html']);
   const slugs = new Set();
   const aliases = new Set();
   const attachments = new Map();
@@ -133,13 +134,15 @@ function validateManifest(manifest) {
     if (
       !item || typeof item !== 'object' ||
       !categories.has(item.category) ||
+      !formats.has(item.format ?? 'markdown') ||
       !safeRoute(item.slug, { canonical: true }) ||
       item.canonicalPath !== item.slug ||
       !Array.isArray(item.aliases) || item.aliases.some((alias) => !safeRoute(alias)) ||
       strings.some((field) => typeof item[field] !== 'string' || (field !== 'body' && !item[field].trim())) ||
       !validDate(item.date) ||
       !Array.isArray(item.tags) || item.tags.some((tag) => typeof tag !== 'string') ||
-      !Array.isArray(item.attachments)
+      !Array.isArray(item.attachments) ||
+      (item.format === 'html' && (!item.entrypoint || typeof item.entrypoint !== 'object'))
     ) {
       throw new Error(`artifact contains an invalid Manifest item at index ${index}`);
     }
@@ -169,6 +172,14 @@ function validateManifest(manifest) {
         throw new Error(`artifact Manifest has conflicting hashes for ${attachment.artifactPath}`);
       }
       attachments.set(attachment.artifactPath, attachment.contentHash);
+    }
+    if (item.format === 'html' && (
+      !validLogicalPath(item.entrypoint.logicalPath) ||
+      !validAttachmentIdentity(item.entrypoint.artifactPath, item.entrypoint.contentHash) ||
+      item.entrypoint.mediaType !== 'text/html' ||
+      !logicalPaths.has(item.entrypoint.logicalPath)
+    )) {
+      throw new Error(`artifact contains an invalid HTML entrypoint at index ${index}`);
     }
   }
 

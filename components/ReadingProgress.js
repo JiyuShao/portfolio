@@ -12,7 +12,12 @@ export default function ReadingProgress() {
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(onScroll)
+    observer?.observe(document.body)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      observer?.disconnect()
+    }
   }, [])
 
   return (

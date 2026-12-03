@@ -69,9 +69,9 @@ Support List
 
 **🕸 &nbsp;Pretty URLs and SEO friendly**
 
-## Static HTML demos
+## HTML learning articles
 
-Keep a self-contained learning demo beside the published Note that explains it.
+Keep a self-contained learning demo beside the published Note that explains it. Use a separate `03-学习/` Notes object when the demo deserves its own article.
 
 ```text
 notes/03-学习/2026-11-27 浏览器渲染实验/
@@ -80,15 +80,23 @@ notes/03-学习/2026-11-27 浏览器渲染实验/
     └── render-loop.html
 ```
 
-Reference it from `README.md` with a normal Markdown link.
+Declare the HTML entrypoint in `README.md`. Link any background article from the HTML article or its source Note.
 
 ```md
-## 交互演示
+---
+title: 浏览器渲染实验
+date: 2026-11-27
+slug: /learning/browser-rendering-render-loop
+summary: 用交互实验理解浏览器渲染循环。
+status: Published
+format: html
+entrypoint: _attachments/render-loop.html
 
-[打开渲染循环演示](_attachments/render-loop.html)
+---
+
 ```
 
-The Notebook Manifest copies the referenced file to the Portfolio artifact. Portfolio turns the local `.html` attachment link into a sandboxed iframe and keeps a link for opening the demo on its own page. Inline the demo's CSS, JavaScript and images, or use stable external URLs when generating the file. Relative references to sibling files are not relocated by the current content-addressed artifact format.
+The Notebook Manifest copies the declared HTML entrypoint to the Portfolio artifact. Portfolio lists the entry with other blog posts and renders its HTML in a sandboxed iframe on `/learning/<slug>`. The article also links to the standalone demo. Use the article’s `/learning/<slug>` URL as its only public route. Inline the demo's CSS, JavaScript and images, or use stable external URLs when generating the file. Relative references to sibling files are not relocated by the current content-addressed artifact format.
 
 ## Quick Start
 

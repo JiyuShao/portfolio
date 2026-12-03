@@ -8,7 +8,7 @@ export default function Page404 () {
   return (
     <Container
       title="页面不存在"
-      description="这个页面不存在，可以返回首页或继续浏览内容索引。"
+      description="这个页面不存在，可以返回首页或继续浏览博客。"
       noindex
       canonicalPath={false}
     >
@@ -25,7 +25,7 @@ export default function Page404 () {
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link href="/" className="site-button site-button-primary">返回首页</Link>
-          <Link href="/search" className="site-button site-button-secondary">浏览内容索引</Link>
+          <Link href="/blog" className="site-button site-button-secondary">浏览博客</Link>
         </div>
       </section>
     </Container>

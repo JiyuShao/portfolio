@@ -5,7 +5,7 @@ module.exports = {
   generateRobotsTxt: true,
   sitemapSize: 7000,
   generateIndexSitemap: false,
-  exclude: ['/search', '/page/*']
+  exclude: ['/search', '/page/*', '/guides']
   // ...other options
   // https://github.com/iamvishnusankar/next-sitemap#configuration-options
 }

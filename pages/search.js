@@ -1,18 +1,10 @@
-import { getAllPosts, getAllTagsFromPosts, getCategoryCountsFromPosts } from '@/lib/manifest.mjs'
-import SearchLayout from '@/layouts/search'
-
-export default function Search ({ tags, posts, categoryCounts }) {
-  return <SearchLayout tags={tags} posts={posts} categoryCounts={categoryCounts} />
+// /search was the public index URL before it moved into /blog.
+export async function getServerSideProps ({ resolvedUrl }) {
+  const queryStart = resolvedUrl.indexOf('?')
+  const query = queryStart === -1 ? '' : resolvedUrl.slice(queryStart)
+  return { redirect: { destination: `/blog${query}`, permanent: true } }
 }
-export async function getStaticProps () {
-  const posts = await getAllPosts({ includePages: false })
-  const tags = getAllTagsFromPosts(posts)
-  const categoryCounts = getCategoryCountsFromPosts(posts)
-  return {
-    props: {
-      tags,
-      posts,
-      categoryCounts
-    }
-  }
+
+export default function LegacySearch () {
+  return null
 }

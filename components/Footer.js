@@ -17,7 +17,7 @@ const Footer = () => {
         <div className="flex items-center gap-5">
           <Link className="transition hover:text-gray-950 dark:hover:text-zinc-50" href={BLOG.githubLink} target="_blank" rel="noreferrer">GitHub</Link>
           <Link className="transition hover:text-gray-950 dark:hover:text-zinc-50" href={`mailto:${BLOG.email}`}>Email</Link>
-          <Link className="transition hover:text-gray-950 dark:hover:text-zinc-50" href="/search?category=archive">Archive</Link>
+          <Link className="transition hover:text-gray-950 dark:hover:text-zinc-50" href="/blog?category=archive">Archive</Link>
         </div>
       </div>
     </footer>

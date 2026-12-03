@@ -8,6 +8,7 @@ import cn from 'classnames'
 
 const Container = ({ children, layout, ...customMeta }) => {
   const BLOG = useConfig()
+  const isArticle = layout === 'blog'
 
   const url = BLOG.path.length ? `${BLOG.link}/${BLOG.path}` : BLOG.link
   const meta = {
@@ -97,11 +98,11 @@ const Container = ({ children, layout, ...customMeta }) => {
           }`}
       >
         <Header
-          navBarTitle={layout === 'blog' ? meta.title : null}
+          navBarTitle={isArticle ? meta.title : null}
         />
         <main className={cn(
           'flex-grow transition-all',
-          layout !== 'blog' && [
+          !isArticle && [
             'self-center w-full px-5 sm:px-6',
             layout === 'home' ? 'max-w-5xl' : 'max-w-3xl'
           ]

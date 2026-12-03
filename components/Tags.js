@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import Link from 'next/link'
-import { getContentCategoryHref } from '@/lib/content-categories'
+import TagItem from '@/components/TagItem'
 
 const Tags = ({ tags, currentTag, categoryKey = 'all', label = '常用标签', query }) => {
   const [showAll, setShowAll] = useState(false)
@@ -10,6 +9,8 @@ const Tags = ({ tags, currentTag, categoryKey = 'all', label = '常用标签', q
   if (!Object.keys(tagCounts).length) return null
 
   const entries = Object.entries(tagCounts).sort((a, b) => {
+    if (a[0] === '可交互') return -1
+    if (b[0] === '可交互') return 1
     return b[1] - a[1] || a[0].localeCompare(b[0])
   })
   const compactLimit = 8
@@ -62,28 +63,11 @@ const Tags = ({ tags, currentTag, categoryKey = 'all', label = '常用标签', q
         id="tag-filter-list"
         className={`mt-3 flex flex-wrap gap-2 ${showAll ? 'tag-filter-list-expanded' : ''}`}
       >
-        {visibleEntries.map(([key, count]) => {
-          const selected = key === currentTag
-          return (
-            <li key={key}>
-              <Link
-                key={key}
-                href={getContentCategoryHref(categoryKey, {
-                  tag: selected ? undefined : key,
-                  query
-                })}
-                aria-current={selected ? 'page' : undefined}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition ${selected
-                  ? 'border-primary-500 bg-primary-500 text-white'
-                  : 'border-gray-200 bg-white/60 text-gray-500 hover:border-primary-300 hover:text-primary-600 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-400 dark:hover:border-primary-800 dark:hover:text-primary-400'
-                  }`}
-              >
-                <span># {key}</span>
-                <span className={selected ? 'text-white/65' : 'text-gray-400 dark:text-zinc-600'}>{count}</span>
-              </Link>
-            </li>
-          )
-        })}
+        {visibleEntries.map(([tag, count]) => (
+          <li key={tag}>
+            <TagItem tag={tag} count={count} category={categoryKey} query={query} selected={tag === currentTag} />
+          </li>
+        ))}
       </ul>
       {showAll && !visibleEntries.length && (
         <p className="mt-3 rounded-xl border border-dashed border-gray-200 px-4 py-6 text-center text-sm text-gray-500 dark:border-zinc-800 dark:text-zinc-500">
