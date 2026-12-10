@@ -24,7 +24,10 @@
   })
 
   function reportLayout () {
-    send('height', Math.ceil(document.body.getBoundingClientRect().height))
+    // Collapsed bottom margins can extend past the body box. Read the root
+    // box as well so the embedded document has no leftover scroll range.
+    const bottom = Math.max(root.getBoundingClientRect().bottom, document.body.getBoundingClientRect().bottom)
+    send('height', Math.ceil(bottom + window.scrollY))
     if (targets.length < 2) return
     const items = targets.map(({ target, text }) => ({ id: target.id, text, top: pageTop(target) }))
       .sort((a, b) => a.top - b.top)
@@ -40,7 +43,9 @@
       reportLayout()
     }
   })
-  new ResizeObserver(reportLayout).observe(document.body)
+  const resizeObserver = new ResizeObserver(reportLayout)
+  resizeObserver.observe(root)
+  resizeObserver.observe(document.body)
   reportLayout()
 
   document.addEventListener('click', event => {
