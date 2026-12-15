@@ -96,7 +96,6 @@ const SearchLayout = ({ tags, posts, currentTag, categoryCounts }) => {
       description={pageDescription}
       canonicalPath={canonicalPath}
       noindex={Boolean(searchValue.trim()) || (!currentTag && (activeCategory !== 'all' || Boolean(activeTag)))}
-      layout="home"
     >
       <header className="index-header">
         <h1>{currentTag ? `#${currentTag}` : '博客'}</h1>

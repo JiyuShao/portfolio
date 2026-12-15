@@ -23,6 +23,14 @@
     return target ? [{ target, text: link.innerText.trim() }] : []
   })
 
+  // Some guides label sections directly instead of linking from a static TOC.
+  if (!toc && root.classList.contains('section-guide')) {
+    for (const target of document.querySelectorAll('section[id][data-nav]')) {
+      targets.push({ target, text: target.dataset.nav.trim() })
+    }
+    parentToc = true
+  }
+
   function reportLayout () {
     // Collapsed bottom margins can extend past the body box. Read the root
     // box as well so the embedded document has no leftover scroll range.
@@ -36,7 +44,14 @@
 
   window.addEventListener('message', event => {
     if (event.source !== window.parent || event.origin !== parentOrigin || event.data?.channel !== channel) return
-    if (event.data.type === 'measure') reportLayout()
+    if (event.data.type === 'measure') {
+      const { width } = event.data
+      if (root.classList.contains('section-guide') && Number.isInteger(width) && width > 0) {
+        document.body.style.maxWidth = `${width}px`
+        root.classList.toggle('compact-guide', width < 560)
+      }
+      reportLayout()
+    }
     if (event.data.type === 'use-parent-toc' && toc && !parentToc) {
       parentToc = true
       toc.hidden = true

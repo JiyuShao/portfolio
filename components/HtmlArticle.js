@@ -26,13 +26,19 @@ function validSections (sections) {
 function HtmlContent ({ src, title }) {
   const frameRef = useRef(null)
   const [height, setHeight] = useState(0)
-  const [loaded, setLoaded] = useState(false)
+  const [delayed, setDelayed] = useState(false)
   const [sections, setSections] = useState([])
   const [activeId, setActiveId] = useState(null)
   const restoredHash = useRef(false)
 
+  useEffect(() => {
+    if (height) return
+    const timer = setTimeout(() => setDelayed(true), 8000)
+    return () => clearTimeout(timer)
+  }, [height])
+
   function send (type) {
-    frameRef.current?.contentWindow?.postMessage({ channel: EMBED_CHANNEL, type }, '*')
+    frameRef.current?.contentWindow?.postMessage({ channel: EMBED_CHANNEL, type, width: frameRef.current.clientWidth }, '*')
   }
 
   function scrollToOffset (offset) {
@@ -58,8 +64,12 @@ function HtmlContent ({ src, title }) {
       }
     }
     window.addEventListener('message', onMessage)
-    send('measure')
-    return () => window.removeEventListener('message', onMessage)
+    const observer = new ResizeObserver(() => send('measure'))
+    observer.observe(frame)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('message', onMessage)
+    }
   }, [])
 
   useEffect(() => {
@@ -105,33 +115,37 @@ function HtmlContent ({ src, title }) {
   return (
     <div className="html-reading">
       {toc.length > 0 && (
-        <div className="article-mobile-toc html-mobile-toc">
+        <div className="article-mobile-toc">
           <Toc toc={toc} variant="mobile" onNavigate={navigate} />
         </div>
       )}
-      <div className="html-content">
-        {!height && (
-          <div className="html-loading" role="status" aria-live="polite">
-            <span className="html-loading-spinner" aria-hidden="true" />
-            <span>正在加载交互文章…</span>
+      <div className="article-body-wrap">
+        <div className="article-body-inner">
+          <div className="html-content">
+            {!height && (
+              <div className="html-loading" role="status" aria-live="polite">
+                <span className="html-loading-spinner" aria-hidden="true" />
+                <span>正在加载交互文章…</span>
+              </div>
+            )}
+            <iframe
+              ref={frameRef}
+              src={`${src}?embed=1`}
+              title={title}
+              referrerPolicy="no-referrer"
+              sandbox="allow-scripts"
+              height={height || 1}
+              className={height ? 'html-frame' : 'html-frame html-frame-pending'}
+              onLoad={() => send('measure')}
+            />
+            {!height && delayed && (
+              <p className="html-loading-fallback"><a className="text-link" href={src}>加载较慢，打开原版</a></p>
+            )}
           </div>
-        )}
-        <iframe
-          ref={frameRef}
-          src={`${src}?embed=1`}
-          title={title}
-          referrerPolicy="no-referrer"
-          sandbox="allow-scripts"
-          height={height || 1}
-          className={height ? 'html-frame' : 'html-frame html-frame-pending'}
-          onLoad={() => { setLoaded(true); send('measure') }}
-        />
-        {!height && loaded && (
-          <p className="html-loading-fallback"><a className="text-link" href={src}>打开本文原页</a></p>
-        )}
+        </div>
       </div>
       {toc.length > 0 && (
-        <aside className="html-toc-sidebar">
+        <aside className="toc-sidebar">
           <Toc toc={toc} activeId={activeId} onNavigate={navigate} />
         </aside>
       )}
