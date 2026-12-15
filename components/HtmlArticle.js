@@ -110,6 +110,12 @@ function HtmlContent ({ src, title }) {
         </div>
       )}
       <div className="html-content">
+        {!height && (
+          <div className="html-loading" role="status" aria-live="polite">
+            <span className="html-loading-spinner" aria-hidden="true" />
+            <span>正在加载交互文章…</span>
+          </div>
+        )}
         <iframe
           ref={frameRef}
           src={`${src}?embed=1`}
@@ -121,7 +127,7 @@ function HtmlContent ({ src, title }) {
           onLoad={() => { setLoaded(true); send('measure') }}
         />
         {!height && loaded && (
-          <p className="py-6"><a className="text-link" href={src}>打开本文原页</a></p>
+          <p className="html-loading-fallback"><a className="text-link" href={src}>打开本文原页</a></p>
         )}
       </div>
       {toc.length > 0 && (
