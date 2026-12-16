@@ -92,6 +92,7 @@ const SearchLayout = ({ tags, posts, currentTag, categoryCounts }) => {
 
   return (
     <Container
+      layout="home"
       title={pageTitle}
       description={pageDescription}
       canonicalPath={canonicalPath}

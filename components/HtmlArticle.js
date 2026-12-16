@@ -2,7 +2,7 @@ import Container from '@/components/Container'
 import ArticleHeader from '@/components/ArticleHeader'
 import ArticleTools from '@/components/ArticleTools'
 import ReadingProgress from '@/components/ReadingProgress'
-import Toc from '@/components/Toc'
+import ArticleReading from '@/components/ArticleReading'
 import { useEffect, useRef, useState } from 'react'
 import { getContentCategory } from '@/lib/content-categories'
 import { getOgImagePath, OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from '@/lib/og-card.mjs'
@@ -113,12 +113,7 @@ function HtmlContent ({ src, title }) {
   const toc = sections.map(section => ({ ...section, depth: 1 }))
 
   return (
-    <div className="html-reading">
-      {toc.length > 0 && (
-        <div className="article-mobile-toc">
-          <Toc toc={toc} variant="mobile" onNavigate={navigate} />
-        </div>
-      )}
+    <ArticleReading reserveToc toc={toc} activeId={activeId} onNavigate={navigate}>
       <div className="article-body-wrap">
         <div className="article-body-inner">
           <div className="html-content">
@@ -144,12 +139,7 @@ function HtmlContent ({ src, title }) {
           </div>
         </div>
       </div>
-      {toc.length > 0 && (
-        <aside className="toc-sidebar">
-          <Toc toc={toc} activeId={activeId} onNavigate={navigate} />
-        </aside>
-      )}
-    </div>
+    </ArticleReading>
   )
 }
 

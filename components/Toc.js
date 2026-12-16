@@ -30,6 +30,19 @@ export default function Toc({ toc, variant = 'desktop', activeId, onNavigate }) 
     return () => observer.disconnect()
   }, [toc, variant, onNavigate])
 
+  // Scroll only the sidebar, leaving the article at the reader's position.
+  useEffect(() => {
+    if (variant !== 'desktop') return
+    const sidebar = listRef.current?.closest('.toc-sidebar')
+    const link = sidebar?.querySelector('.toc-link-active')
+    if (!link || !sidebar.clientHeight) return
+    const item = link.getBoundingClientRect()
+    const box = sidebar.getBoundingClientRect()
+    if (item.top < box.top || item.bottom > box.bottom) {
+      sidebar.scrollTop += item.top - box.top - (box.height - item.height) / 2
+    }
+  }, [variant, activeId, observedId])
+
   const items = (
     <ol className="toc-list">
       {toc.map(t => (

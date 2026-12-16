@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types'
 import ArticleHeader from '@/components/ArticleHeader'
-import Toc from '@/components/Toc'
+import ArticleReading from '@/components/ArticleReading'
 import Reveal from '@/components/Reveal'
 import { renderMarkdown } from '@/lib/markdown.mjs'
 import { getContentCategoryHref } from '@/lib/content-categories'
@@ -32,7 +32,6 @@ function readingMinutes(markdown) {
  * @param {Array}  props.toc         - [{ depth, text, id }] headings from getToc
  */
 export default function Post({ post, markdown, attachments, toc = [] }) {
-  const showToc = toc.length >= 2
   const minutes = readingMinutes(markdown)
   const body = (
     <Reveal className="article-body-wrap">
@@ -55,17 +54,7 @@ export default function Post({ post, markdown, attachments, toc = [] }) {
         backLabel="返回所有文章"
         minutes={minutes}
       />
-      {showToc && (
-        <div className="article-mobile-toc">
-          <Toc toc={toc} variant="mobile" />
-        </div>
-      )}
-      {body}
-      {showToc && (
-        <aside className="toc-sidebar">
-          <Toc toc={toc} />
-        </aside>
-      )}
+      <ArticleReading toc={toc}>{body}</ArticleReading>
     </article>
   )
 }
